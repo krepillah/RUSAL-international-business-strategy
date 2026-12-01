@@ -1,0 +1,70 @@
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\begingroup
+\input{figures/context-chart-setup}
+\getvalue{1}{purchase_volume_change_pct}{\changeA}
+\getvalue{2}{purchase_volume_change_pct}{\changeB}
+\pgfmathsetmacro{\volumeB}{100+\changeA}
+\pgfmathsetmacro{\volumeC}{\volumeB*(1+\changeB/100)}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[heading] at (0,4.48){A\quad Annual trend};
+\node[anchor=west,value] at (0,4.07){Index, 2021 = 100};
+\node[heading] at (8.15,4.48){B\quad Change before the agreement};
+\node[anchor=west,value] at (8.15,4.07){First half of 2023 vs first half of 2022 (\%)};
+\foreach \level in {100,200,300,400}{
+ \draw[guide] (.73,{\level*.0084})--(5.46,{\level*.0084});
+ \node[value,anchor=east] at (.69,{\level*.0084}){\level};
+}
+\foreach \x/\year in {1/2021,3.1/2022,5.2/2023}{
+ \node[value,anchor=north] at (\x,.56){\year};
+}
+\draw[chartnavy,line width=1.0pt] plot[mark=*,mark size=1.7pt] coordinates {(1,.84)(3.1,{\volumeB*.0084})(5.2,{\volumeC*.0084})};
+\node[value,anchor=west,text=chartnavy] at (5.36,{\volumeC*.0084}){Purchase volume};
+\foreach \col/\colour/\marker/\linestyle/\series in {alumina_cost_usdm/chartred/square*/dashed/Alumina cost,alumina_fob_usdt/chartgrey/triangle*/dotted/Alumina price}{
+ \getvalue{0}{\col}{\baseval}\getvalue{1}{\col}{\midval}\getvalue{2}{\col}{\endval}
+ \draw[\colour,\linestyle,line width=1pt] plot[mark=\marker,mark size=1.9pt] coordinates {(1,.84)(3.1,{.84*\midval/\baseval})(5.2,{.84*\endval/\baseval})};
+ \node[value,anchor=west,text=\colour] at (5.36,{.84*\endval/\baseval}){\series};
+}
+\def\zero{12.72}
+\foreach \tick in {-20,0,20,40,60}{
+ \draw[guide] ({\zero+.045*\tick},.77)--({\zero+.045*\tick},3.62);
+ \node[value,anchor=north] at ({\zero+.045*\tick},.69){\tick};
+}
+\draw[chartgrey] (\zero,.77)--(\zero,3.62);
+\foreach \col/\yy/\series in {alumina_cost_usdm/3.20/Alumina cost,segment_cost_usdt/2.50/Segment cost per tonne,alumina_fob_usdt/1.80/Alumina price,aluminium_lme_usdt/1.10/LME aluminium}{
+ \getvalue{3}{\col}{\oldval}\getvalue{4}{\col}{\newval}
+ \pgfmathsetmacro{\pct}{100*(\newval/\oldval-1)}
+ \node[value,anchor=west] at (8.15,\yy){\series};
+ \ifdim\pct pt>0pt
+  \fill[chartred] (\zero,\yy-.105) rectangle ({\zero+.045*\pct},\yy+.105);
+  \node[value,anchor=west] at ({\zero+.045*\pct+.05},\yy){+\onedec{\pct}};
+ \else
+  \fill[chartnavy] (\zero,\yy-.105) rectangle ({\zero+.045*\pct},\yy+.105);
+  \node[value,anchor=east] at ({\zero+.045*\pct-.05},\yy){\onedec{\pct}};
+ \fi
+}
+\end{tikzpicture}
+\par\smallskip
+{\small\setlength{\tabcolsep}{5.5pt}\renewcommand{\arraystretch}{1.03}
+\def\datacell#1#2{\getvalue{#1}{#2}{\rawvalue}\pgfmathprintnumber[1000 sep={{,}}]{\rawvalue}}
+\def\datarow#1#2{#1 & \datacell{0}{#2} & \datacell{1}{#2} & \datacell{2}{#2} & \datacell{3}{#2} & \datacell{4}{#2}\\}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+& \multicolumn{3}{c}{Full year} & \multicolumn{2}{c}{First half}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-6}
+ & 2021 & 2022 & 2023 & 2022 & 2023\\
+\midrule
+Purchase volume (2021 = 100) & 100.0 & \onedec{\volumeB} & \onedec{\volumeC} & --- & ---\\
+\datarow{Alumina cost (US\$ million)}{alumina_cost_usdm}
+\datarow{Alumina benchmark, FOB Australia (US\$/t)}{alumina_fob_usdt}
+\datarow{LME aluminium price (US\$/t)}{aluminium_lme_usdt}
+\datarow{Aluminium segment cost (US\$/t)}{segment_cost_usdt}
+\bottomrule
+\end{tabular}}
+\endgroup
+\captionof{figure}{RUSAL's alumina purchases and costs compared with market prices}
+\label{fig:alumina-costs}
+{\small\raggedright The volume index uses reported annual changes. Dashes mark unavailable half-year volumes. Alumina cost is the group's cost-of-sales item. The FOB Australia series is a market benchmark~\cite{rusal2022results,rusal2023interim,rusal2023annualresults}.\par}
+\end{minipage}
+\end{center}

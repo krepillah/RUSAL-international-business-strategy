@@ -1,0 +1,10 @@
+\pgfplotstableread[col sep=comma]{data/alumina-context.csv}\contextdata
+\def\getvalue#1#2#3{\pgfplotstablegetelem{#1}{#2}\of\contextdata\let#3\pgfplotsretval}
+\definecolor{chartnavy}{HTML}{234566}
+\definecolor{chartred}{HTML}{97413B}
+\definecolor{chartgrey}{HTML}{52616B}
+\definecolor{chartpale}{HTML}{D9E2E6}
+\definecolor{chartgrid}{HTML}{DBDFE2}
+\tikzset{every node/.style={font=\small,inner sep=1.5pt},heading/.style={font=\small\bfseries,anchor=west},value/.style={font=\footnotesize},guide/.style={draw=chartgrid,line width=0.35pt}}
+\def\twodec#1{\pgfmathprintnumber[fixed,precision=2,fixed zerofill]{#1}}
+\def\onedec#1{\pgfmathprintnumber[fixed,precision=1,fixed zerofill]{#1}}

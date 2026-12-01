@@ -1,0 +1,30 @@
+% Compile with XeLaTeX to use the actual installed Times New Roman font.
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\setsansfont{Times New Roman}
+\usepackage{babel}
+\babelprovide[import,main]{english}
+\babelprovide[import]{russian}
+\usepackage[left=1in,right=0.5in,top=1in,bottom=1in]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+\usepackage{graphicx}
+\usepackage{pgfplotstable}
+\pgfplotsset{compat=1.18}
+\graphicspath{{figures/}}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{caption}
+\captionsetup{font=normalsize,labelfont=bf}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}\fancyfootoffset[L]{0.5in}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfootoffset[L]{0.5in}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0pt}}
+\setcounter{tocdepth}{2}
+\setcounter{secnumdepth}{2}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={RUSAL: International Business Strategy}}
+\urlstyle{same}

@@ -1,0 +1,40 @@
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\begingroup
+\input{figures/context-chart-setup}
+\begin{tikzpicture}[x=1cm,y=.345cm]
+\node[heading] at (0,11) {A\quad Full year};
+\node[heading] at (9.1,11) {B\quad First half};
+\node[anchor=west,value] at (0,9.9) {Million tonnes of alumina};
+\foreach \level in {0,2,4,6,8}{
+ \draw[guide] (.55,\level)--(8.5,\level);
+ \draw[guide] (9.65,\level)--(15.8,\level);
+ \node[anchor=east,value] at (.48,\level){\level};
+ \node[anchor=east,value] at (9.58,\level){\level};
+}
+\foreach \row/\x/\period in {0/2.05/2021,1/4.62/2022,2/7.19/2023,3/11.2/2022,4/14.15/2023}{
+ \getvalue{\row}{alumina_kt}{\alumina}
+ \getvalue{\row}{metal_kt}{\metal}
+ \pgfmathsetmacro{\outputMt}{\alumina/1000}
+ \pgfmathsetmacro{\requiredMt}{2*\metal/1000}
+ \fill[chartnavy] (\x-.72,0) rectangle (\x-.07,\outputMt);
+ \filldraw[fill=chartpale,draw=chartgrey,line width=.5pt] (\x+.07,0) rectangle (\x+.72,\requiredMt);
+ \node[value,anchor=south] at (\x-.395,\outputMt){\twodec{\outputMt}};
+ \node[value,anchor=south] at (\x+.395,\requiredMt){\twodec{\requiredMt}};
+ \node[anchor=north] at (\x,-.10){\period};
+ \pgfmathsetmacro{\balanceMt}{\outputMt-\requiredMt}
+ \node[value] at (\x,-2.28){\pgfmathprintnumber[fixed,precision=2,fixed zerofill,showpos]{\balanceMt}};
+}
+\node[value,anchor=west] at (-.15,-2.28){Balance};
+\fill[chartnavy] (2.1,-4.2) rectangle (2.45,-3.62);
+\node[anchor=west] at (2.63,-3.91){Attributable alumina output};
+\filldraw[fill=chartpale,draw=chartgrey] (8.25,-4.2) rectangle (8.60,-3.62);
+\node[anchor=west] at (8.78,-3.91){Estimated alumina requirement};
+\end{tikzpicture}
+\endgroup
+\captionof{figure}{RUSAL's alumina output and estimated smelter requirements}
+\label{fig:alumina-balance}
+{\small\raggedright Balance is attributable output less estimated requirements, using two tonnes of alumina per tonne of primary aluminium. Full-year 2023 results were published after the October agreement~\cite{rusal2023interim,iai2022residue,rusalKeyIndicators,rusal2022annual,rusal2023annualresults}.\par}
+\end{minipage}
+\end{center}
