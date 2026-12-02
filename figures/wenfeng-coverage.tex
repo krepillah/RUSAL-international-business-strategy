@@ -1,0 +1,34 @@
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\begingroup
+\input{figures/context-chart-setup}
+\getvalue{1}{metal_kt}{\metaloutput}
+\getvalue{1}{alumina_kt}{\aluminaoutput}
+\pgfmathsetmacro{\gap}{(2*\metaloutput-\aluminaoutput)/1000}
+\def\capacity{4.8}
+\def\stake{0.30}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[heading] at (0,3.13){Refinery utilisation};
+\node[heading] at (3.07,3.13){Estimated 2022 shortfall: \twodec{\gap} million tonnes};
+\fill[chartnavy] (3.07,2.61) rectangle +(.32,.18);
+\node[value,anchor=west] at (3.46,2.70){RUSAL's share of output};
+\fill[chartpale,draw=chartgrey,line width=.35pt] (8.70,2.61) rectangle +(.32,.18);
+\node[value,anchor=west] at (9.09,2.70){Remaining shortfall};
+\foreach \utilisation/\y in {60/2.06,80/1.32,100/.58}{
+  \pgfmathsetmacro{\allocation}{\capacity*\stake*\utilisation/100}
+  \pgfmathsetmacro{\residual}{\gap-\allocation}
+  \pgfmathsetmacro{\boundary}{3.07+10.5*(\allocation/\gap)}
+  \node[value,anchor=east] at (2.7,\y){\utilisation\%};
+  \fill[chartpale,draw=chartgrey,line width=.35pt] (3.07,{\y-.22}) rectangle (13.57,{\y+.22});
+  \fill[chartnavy] (3.07,{\y-.22}) rectangle (\boundary,{\y+.22});
+  \node[value,text=white] at ({(3.07+\boundary)/2},\y){\twodec{\allocation}};
+  \node[value] at ({(13.57+\boundary)/2},\y){\twodec{\residual}};
+}
+\end{tikzpicture}
+\endgroup
+\captionof{figure}{Potential contribution of HWNM's output to RUSAL's alumina shortfall}
+\label{fig:wenfeng-coverage}
+{\small\raggedright Illustrative annual volumes in million tonnes. RUSAL receives 30\% of output from a 4.8~million tonne refinery at each assumed utilisation rate, with full delivery to its smelters~\cite{rusalWenfengRelease}. The comparison uses the unrounded 2022 shortfall from Figure~\ref{fig:alumina-balance}~\cite{rusalKeyIndicators,iai2022residue}.\par}
+\end{minipage}
+\end{center}

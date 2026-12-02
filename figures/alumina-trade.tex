@@ -1,0 +1,30 @@
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\begingroup
+\input{figures/context-chart-setup}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[heading] at (0,2.90){Exports to Russia (thousand tonnes)};
+\fill[chartpale,draw=chartgrey,line width=.35pt] (8.6,2.82) rectangle +(0.31,.17);
+\node[value,anchor=west] at (8.99,2.90){2021};
+\fill[chartnavy] (10.33,2.82) rectangle +(0.31,.17);
+\node[value,anchor=west] at (10.72,2.90){2022};
+\foreach \tick in {0,200,400,600,800}{
+  \draw[guide] ({2.1+.0117*\tick},.45)--({2.1+.0117*\tick},2.59);
+  \node[value,anchor=north] at ({2.1+.0117*\tick},.40){\tick};
+}
+% Quantities reported by the exporter, converted from kg to thousand tonnes.
+\foreach \country/\earlyVolume/\lateVolume/\rowY in {China/1.74287/842.759/2.09,Kazakhstan/378.143/745.422/.99}{
+  \node[value,anchor=east] at (1.94,\rowY){\country};
+  \fill[chartpale,draw=chartgrey,line width=.35pt] (2.1,{\rowY+.04}) rectangle ({2.1+.0117*\earlyVolume},{\rowY+.32});
+  \fill[chartnavy] (2.1,{\rowY-.32}) rectangle ({2.1+.0117*\lateVolume},{\rowY-.04});
+  \node[value,anchor=west] at ({2.16+.0117*\earlyVolume},{\rowY+.18}){\onedec{\earlyVolume}};
+  \node[value,anchor=west] at ({2.16+.0117*\lateVolume},{\rowY-.18}){\onedec{\lateVolume}};
+}
+\end{tikzpicture}
+\endgroup
+\captionof{figure}{Aluminium oxide exports to Russia from China and Kazakhstan}
+\label{fig:alumina-trade}
+{\small\raggedright Exporter-reported quantities from UN Comtrade, via World Bank WITS~\cite{witsChina2021,witsChina2022,witsKazakhstan2021,witsKazakhstan2022}. HS~281820 includes grades beyond smelter-grade alumina. The records identify countries rather than individual buyers.\par}
+\end{minipage}
+\end{center}
