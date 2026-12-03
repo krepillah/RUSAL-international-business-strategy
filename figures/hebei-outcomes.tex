@@ -1,0 +1,28 @@
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\begingroup
+\input{figures/context-chart-setup}
+\begin{tikzpicture}[x=1cm,y=1cm,
+  box/.style={align=center,font=\small,text width=2.85cm,minimum height=1.22cm,inner sep=3pt},
+  reported/.style={box,draw=chartnavy,fill=chartpale!50,line width=.7pt},
+  test/.style={box,draw=chartgrey,dashed,line width=.7pt},
+  pathline/.style={draw=chartnavy,->,>=stealth,line width=.7pt}]
+\node[reported,text width=1.9cm] (stake) at (0,0){30\% stake\\in Wenfeng};
+\node[reported] (profit) at (3.55,1.02){Share of profit\\\$36 million};
+\node[reported] (output) at (3.55,-1.02){Share of output\\1.446m tonnes};
+\node[test] (receipts) at (7.35,-1.02){Supply continuity\\Receipts and stocks};
+\node[test] (cost) at (11.15,-1.02){Delivered cost\\Matched contract offer};
+\draw[pathline] (stake.east)--(1.48,0)|-(profit.west);
+\draw[pathline] (stake.east)--(1.48,0)|-(output.west);
+\draw[pathline] (output)--(receipts);
+\draw[pathline] (receipts)--(cost);
+\node[font=\footnotesize\itshape,anchor=west,text=chartgrey] at (1.99,1.91){Shareholder's view};
+\node[font=\footnotesize\itshape,anchor=west,text=chartgrey] at (1.99,-.12){Smelter's view};
+\end{tikzpicture}
+\endgroup
+\captionof{figure}{What the 2025 results show about the stake and the supply route}
+\label{fig:hebei-outcomes}
+{\small\raggedright Solid boxes show the reported stake and outcomes~\cite[PDF pp.~25, 165--166]{rusalFY2025report}. Dashed boxes show the checks needed to judge reliability and savings at the smelter.\par}
+\end{minipage}
+\end{center}

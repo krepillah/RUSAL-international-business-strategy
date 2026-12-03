@@ -45,4 +45,4 @@ The draft may contain Russian while being developed; final submission must be En
 
 Local XeLaTeX path: `P:\MiKTeX\miktex\bin\x64\xelatex.exe`.
 Package auto-installation is disabled in the build recipes.
-Report monetary amounts in US dollars throughout. Express investments and total costs in US$ million and unit prices in US$/t. Use the published US-dollar equivalent where available. Otherwise convert at the official exchange rate on the announcement or valuation date, cite the rate and round to match the precision of the estimate.
+Report monetary amounts in US dollars throughout. Express investments and total costs in $ million and unit prices in $/t. Use the published US-dollar equivalent where available. Otherwise convert at the official exchange rate on the announcement or valuation date, cite the rate and round to match the precision of the estimate.

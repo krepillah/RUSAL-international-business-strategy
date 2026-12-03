@@ -1,0 +1,32 @@
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\begingroup
+\input{figures/context-chart-setup}
+\begin{tikzpicture}[x=1.65cm,y=.78cm]
+\node[heading] at (-.44,3.17){Alumina attributable to RUSAL (million tonnes)};
+\foreach \tick in {0,1,...,7}{
+  \draw[guide] (\tick,-.34)--(\tick,2.42);
+  \node[value,anchor=north] at (\tick,-.38){\tick};
+}
+\foreach \yr/\row/\other/\hebei/\total in {2023/2/5.133/0/5.133,2024/1/5.355/1.075/6.430,2025/0/5.412/1.446/6.858}{
+  \node[value,anchor=east] at (-.08,\row){\yr};
+  \fill[chartpale] (0,\row-.30) rectangle (\other,\row+.30);
+  \node[value] at (\other/2,\row){\other};
+  \ifdim\hebei pt>0pt
+    \fill[chartnavy] (\other,\row-.30) rectangle (\total,\row+.30);
+    \node[value,text=white] at ({(\other+\total)/2},\row){\hebei};
+  \fi
+  \node[value,anchor=west,font=\footnotesize\bfseries] at (\total+.04,\row){\total};
+}
+\fill[chartpale] (.80,-1.20) rectangle (1.02,-.96);
+\node[value,anchor=west] at (1.07,-1.08){Other refineries};
+\fill[chartnavy] (3.00,-1.20) rectangle (3.22,-.96);
+\node[value,anchor=west] at (3.27,-1.08){Wenfeng};
+\end{tikzpicture}
+\endgroup
+\captionof{figure}{Wenfeng's contribution to RUSAL's reported alumina output}
+\label{fig:hebei-output}
+{\small\raggedright Wenfeng enters the series in April 2024. Its share covers nine months in 2024 and twelve in 2025. Other refineries are the group total less Wenfeng. Figures measure output at refineries~\cite{rusal2023annualresults,rusal2024hwnmaccounts,rusalFY2025report}.\par}
+\end{minipage}
+\end{center}
