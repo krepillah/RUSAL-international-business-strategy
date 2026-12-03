@@ -2,6 +2,8 @@
 
 *Entry mode choice and alumina supply security · International Business Strategy · 2026*
 
+**[Read the case study (PDF)](https://krepillah.github.io/RUSAL-international-business-strategy/report.pdf)** | [Word edition](report.docx)
+
 Why would an aluminium producer buy 30% of a Chinese refinery when it could already buy alumina on the market? This case follows RUSAL from the 2022 supply disruption through its investment in Hebei Wenfeng and the first full year of reported results. It examines what ownership added to a supply contract and how much the published figures can tell us about deliveries to individual smelters.
 
 ## The supply problem in one figure

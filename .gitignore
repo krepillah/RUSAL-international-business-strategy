@@ -11,3 +11,6 @@ build/*
 *.toc
 !build/README.md
 ~$*.docx
+
+# Local Word draft
+/main.docx
