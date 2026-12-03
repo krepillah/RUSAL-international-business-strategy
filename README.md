@@ -1,48 +1,55 @@
-# RUSAL — International Business Strategy
+# RUSAL’s minority investment in Hebei Wenfeng New Materials
 
-The introduction has been translated from the current Google Docs draft into British English. Its two citations and all six existing bibliography records have been migrated. Other prose and charts have not yet been migrated.
-Section names and the cover title are provisional. Introduction and Conclusion are unnumbered and appear in the contents; the five main sections are numbered 1 to 5. References is also unnumbered.
+*Entry mode choice and alumina supply security · International Business Strategy · 2026*
 
-## Files
+Why would an aluminium producer buy 30% of a Chinese refinery when it could already buy alumina on the market? This case follows RUSAL from the 2022 supply disruption through its investment in Hebei Wenfeng and the first full year of reported results. It examines what ownership added to a supply contract and how much the published figures can tell us about deliveries to individual smelters.
 
-- `main.tex`: document entry point.
-- `preamble.tex`: fonts, margins, spacing, page numbers and packages.
-- `metadata.tex`: working title and cover fields. Complete bracketed fields before submission.
-- `frontmatter/`: title page.
-- `sections/`: one file per planned main section.
-- `figures/`: finished charts and their LaTeX sources.
-- `tables/`: reusable table sources.
-- `data/`: underlying chart datasets.
-- `sources/`: assignment brief and evidence documents.
-- `references.bib`: six records from Google Docs; primary documents have not been re-audited during migration.
-- `build/`: generated PDF and auxiliary files, ignored by Git.
-- `.vscode/`: LaTeX Workshop build configuration.
+## The supply problem in one figure
 
-## Build
+![RUSAL’s attributable alumina output exceeded estimated smelter requirements in 2021 and fell short in 2022 and 2023. Full-year and first-half figures are shown separately.](figures/alumina-balance-preview.png)
 
-Open this folder in VS Code with LaTeX Workshop installed, open `main.tex`,
-and select the `XeLaTeX + BibTeX + XeLaTeX x2` recipe. Alternatively, run
-`powershell -ExecutionPolicy Bypass -File .\build.ps1 -Bibliography` from the project folder.
-The result is `build/main.pdf`. The two passes resolve the table of contents.
+RUSAL went from an estimated surplus of 0.78 million tonnes in 2021 to a shortfall of 1.72 million tonnes in 2022. The calculation assumes two tonnes of alumina per tonne of primary aluminium. It gives a sense of the purchasing problem facing the group. Actual deliveries to each smelter are a separate question. [Figure source](figures/alumina-balance.tex) · [Underlying data](data/alumina-context.csv)
 
-Bibliography is enabled in `sections/08-references.tex`. Use the bibliography recipe or `build.ps1 -Bibliography` after changing citations or bibliography records.
-The numeric `unsrt` style is provisional: the brief does not mandate a citation style.
+## Read the case
 
-## Requirements and assumptions
+| Section | Question |
+| --- | --- |
+| 1 · [Strategic context](sections/02-strategic-context.tex) | How much alumina did RUSAL need to replace? |
+| 2 · [China and Hebei Wenfeng](sections/03-china.tex) | Why was this refinery a credible source for Siberian smelters? |
+| 3 · [Entry mode and ownership](sections/04-entry-mode.tex) | What could a 30% stake secure that a supply contract might leave open? |
+| 4 · [Outcomes and limitations](sections/05-outcomes.tex) | How much alumina did Wenfeng contribute, and what can be inferred about cost and reliability? |
+| 5 · [Strategic implications](sections/06-strategic-implications.tex) | When is it worth committing capital to a supplier? |
 
-The cached course briefing (see `sources/assignment-requirements.md`) reports:
-English, 5,000–8,000 words, Times New Roman 11 pt, 1.5 line spacing;
-submission requires BOTH Word and PDF. LaTeX PDF does not fulfil the Word requirement.
-The original instructor handout has not yet been checked directly in this project.
+[Introduction](sections/01-introduction.tex) · [Conclusion](sections/07-conclusion.tex) · [Bibliography and source links](references.bib)
 
-User-specified margins: right 0.5 inch; left, top and bottom 1 inch.
-Cover on physical page 1, without a printed number; contents on physical page 2,
-numbered 2. Neither cover nor contents is listed in the contents.
-Subsequent pages continue Arabic numbering with numbers centred in the footer.
-A4 is a working assumption; the brief does not specify paper size or cover layout.
-Heading sizes use the article class defaults; the body is 11 pt.
-The draft may contain Russian while being developed; final submission must be English.
+## Build the PDF
 
-Local XeLaTeX path: `P:\MiKTeX\miktex\bin\x64\xelatex.exe`.
-Package auto-installation is disabled in the build recipes.
-Report monetary amounts in US dollars throughout. Express investments and total costs in $ million and unit prices in $/t. Use the published US-dollar equivalent where available. Otherwise convert at the official exchange rate on the announcement or valuation date, cite the rate and round to match the precision of the estimate.
+Use XeLaTeX, BibTeX and the Times New Roman font. On the project’s Windows setup, open [main.tex](main.tex) in VS Code and select the LaTeX Workshop recipe **XeLaTeX + BibTeX + XeLaTeX x2**. The equivalent PowerShell command from the project folder is:
+
+```powershell
+.\build.ps1 -Bibliography
+```
+
+The PDF is written to `build/main.pdf`. The [build script](build.ps1) and [VS Code settings](.vscode/settings.json) use a local MiKTeX installation. On another computer with the TeX executables on the path, create a `build` directory and run these commands from the repository root:
+
+```sh
+xelatex -halt-on-error -output-directory=build main.tex
+bibtex build/main
+xelatex -halt-on-error -output-directory=build main.tex
+xelatex -halt-on-error -output-directory=build main.tex
+```
+
+## Project guide
+
+| Location | Contents |
+| --- | --- |
+| [main.tex](main.tex) · [preamble.tex](preamble.tex) | Document order, typography, margins and page numbering |
+| [frontmatter/](frontmatter/) · [metadata.tex](metadata.tex) | Cover layout and title-page fields |
+| [sections/](sections/) | Report text in reading order |
+| [figures/](figures/) | Seven figures, their shared settings and this page’s chart preview |
+| [tables/](tables/) | Entry-mode comparison and a pointer to the investment comparison |
+| [data/](data/) | Production, purchasing and price data for the opening figures |
+| [sources/](sources/) · [references.bib](references.bib) | Assignment requirements and the evidence cited in the report |
+| [.vscode/](.vscode/) · [build/](build/) | Editor recipes and local compilation output |
+
+[MIT licence](LICENSE)

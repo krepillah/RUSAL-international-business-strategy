@@ -9,3 +9,5 @@ build/*
 *.log
 *.out
 *.toc
+!build/README.md
+~$*.docx
